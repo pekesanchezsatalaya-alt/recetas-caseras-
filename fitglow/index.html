@@ -1,0 +1,107 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowFit - Recetas Caseras para el Cuidado Personal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>GlowFit</h1>
+        <p>Recetas caseras naturales para el cuidado de la piel, cuerpo, cabello y nutrición.</p>
+    </header>
+    
+    <nav>
+        <button onclick="showSection('home')">Inicio</button>
+        <button onclick="showSection('recipes')">Ver Recetas</button>
+        <button onclick="showSection('favorites')">Favoritos</button>
+        <button onclick="showSection('survey')">Encuesta</button>
+        <button onclick="showSection('settings')">Configuraciones</button>
+    </nav>
+    
+    <section id="home" class="active">
+        <h2>Bienvenido a GlowFit</h2>
+        <p>Explora recetas naturales para:</p>
+        <ul>
+            <li>Cuidado de la Piel</li>
+            <li>Cuidado del Cuerpo</li>
+            <li>Cuidado del Cabello</li>
+            <li>Nutrición (Comidas para mejorar el cuerpo)</li>
+        </ul>
+        <p>¡Prueba la encuesta para recomendaciones personalizadas!</p>
+    </section>
+    
+    <section id="recipes">
+        <h2>Lista de Recetas</h2>
+        <select id="categoryFilter" onchange="displayRecipes()">
+            <option value="all">Todas las Categorías</option>
+            <option value="Piel">Cuidado de la Piel</option>
+            <option value="Cuerpo">Cuidado del Cuerpo</option>
+            <option value="Cabello">Cuidado del Cabello</option>
+            <option value="Nutrición">Nutrición</option>
+        </select>
+        <div id="recipeList" class="recipe-grid"></div>
+    </section>
+    
+    <section id="favorites">
+        <h2>Recetas Favoritas</h2>
+        <div id="favoritesList" class="recipe-grid"></div>
+    </section>
+    
+    <section id="survey">
+        <h2>Encuesta Personalizada (Opcional)</h2>
+        <p>Responde para ver recetas recomendadas para tu tipo de piel y cabello.</p>
+        <form id="surveyForm">
+            <label for="skinType">Tipo de Piel:</label>
+            <select id="skinType">
+                <option value="">Selecciona</option>
+                <option value="seca">Seca</option>
+                <option value="grasa">Grasa</option>
+                <option value="mixta">Mixta</option>
+                <option value="sensible">Sensible</option>
+            </select>
+            
+            <label for="hairType">Tipo de Cabello:</label>
+            <select id="hairType">
+                <option value="">Selecciona</option>
+                <option value="seco">Seco</option>
+                <option value="graso">Graso</option>
+                <option value="normal">Normal</option>
+                <option value="rizado">Rizado</option>
+            </select>
+            
+            <button type="submit">Ver Recomendaciones</button>
+        </form>
+        <div id="recommendedRecipes" class="recipe-grid"></div>
+    </section>
+    
+    <section id="settings">
+        <h2>Configuraciones</h2>
+        <div class="setting-item">
+            <label>Modo Oscuro:</label>
+            <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+        </div>
+        <div class="setting-item">
+            <label>Vista de Recetas:</label>
+            <select id="viewToggle" onchange="toggleView()">
+                <option value="grid">Grid (Tarjetas)</option>
+                <option value="list">Lista</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <label>Tema Color:</label>
+            <select id="colorTheme" onchange="changeColorTheme()">
+                <option value="default">Predeterminado</option>
+                <option value="vibrant">Vibrante (Colores Llamativos)</option>
+            </select>
+        </div>
+        <div class="setting-item">
+            <label>Mostrar Solo Recomendadas:</label>
+            <input type="checkbox" id="recommendedOnly" onchange="toggleRecommendedOnly()">
+        </div>
+    </section>
+    
+    <script src="script.js"></script>
+</body>
+</html>
